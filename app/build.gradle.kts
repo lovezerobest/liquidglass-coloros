@@ -16,8 +16,8 @@ android {
         applicationId = "com.liquidglass"
         minSdk = 33
         targetSdk = 37
-        versionCode = 5
-        versionName = "0.0.4-m1"
+        versionCode = 10
+        versionName = "0.10"
     }
 
     buildTypes {

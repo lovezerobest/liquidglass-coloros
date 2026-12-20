@@ -1,12 +1,13 @@
 # 液态玻璃（LiquidGlass）
 
-LiquidGlass 是一个面向 ColorOS 17（Android 17）的实验性 LSPosed 模块，为控制中心磁贴和桌面闭合文件夹提供基于 Android `RuntimeShader` 的液态玻璃材质。
+LiquidGlass 是一个面向 ColorOS 17（Android 17）的实验性 LSPosed 模块，为控制中心磁贴、通知栏通知和桌面闭合文件夹提供基于 Android `RuntimeShader` 的液态玻璃材质。
 
-> 当前仓库只提供源码。项目仍处于实验阶段，兼容范围很窄，不附带 APK 或 Release。请勿将其他 ColorOS 版本、其他厂商系统或旧版 SystemUI/Launcher 视为受支持环境。
+> 项目仍处于实验阶段，兼容范围很窄。Release 页提供 `v0.10` 实验构建，使用调试签名，仅用于目标基线侧载；请勿将其他 ColorOS 版本、其他厂商系统或旧版 SystemUI/Launcher 视为受支持环境。
 
 ## 当前能力
 
 - 控制中心磁贴底板：使用实时硬件背景输入，叠加模糊、折射和边缘高光。
+- 通知栏通知底板：普通通知与锁屏通知路径已接入，仍需按目标基线真机验收。
 - 桌面闭合文件夹底板：读取当前壁纸作为背景输入，并跟随文件夹动画与壁纸变化。
 - 设置界面：提供总开关、场景开关、材质预设、参数调节、离线草稿和配置同步。
 - 安全回退：签名不匹配、输入不可用或材质初始化失败时继续使用宿主原生绘制。
@@ -55,7 +56,7 @@ gradlew.bat --no-daemon --console=plain assembleDebug
 gradlew.bat --no-daemon --console=plain lintDebug
 ```
 
-调试包输出到 `app/build/outputs/apk/debug/app-debug.apk`。Release 构建未配置签名，需要使用你自己的签名配置。构建产物和签名文件不得提交到仓库。
+调试包输出到 `app/build/outputs/apk/debug/app-debug.apk`。本地 `assembleRelease` 默认输出未签名包；Release 页的 `app-release.apk` 使用调试签名，仅用于侧载验证，不用于生产签名。构建产物和签名文件不得提交到仓库。
 
 ### 固定工具链
 
