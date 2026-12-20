@@ -11,6 +11,7 @@ import com.liquidglass.diag.Lg
 import com.liquidglass.launcher.FolderProbe
 import com.liquidglass.launcher.FolderBackdrop
 import com.liquidglass.material.GlassBinder
+import com.liquidglass.systemui.NotificationGlassController
 import com.liquidglass.systemui.QsTileProbe
 import com.liquidglass.systemui.QsNativeBackdrop
 import io.github.libxposed.api.XposedModule
@@ -102,20 +103,28 @@ class LiquidGlassModule : XposedModule() {
      * 回调可能在 Remote Preferences 的线程上触发，统一转主线程处理。
      */
     private fun watchConfig(pkg: String) {
-        val scene = when (pkg) {
-            HostTargets.PKG_SYSTEMUI -> Scene.QS_TILE
-            HostTargets.PKG_LAUNCHER -> Scene.FOLDER_ICON
-            else -> return
-        }
+        if (pkg != HostTargets.PKG_SYSTEMUI && pkg != HostTargets.PKG_LAUNCHER) return
         if (!configWatched.compareAndSet(false, true)) return
         ConfigStore.addListener { snapshot ->
-            val enabled = snapshot.isSceneEnabled(scene)
-            Lg.i("[glass] scene=$scene revision=${snapshot.revision} enabled=$enabled")
+            Lg.i(
+                "[glass] pkg=$pkg revision=${snapshot.revision} " +
+                    "qs=${snapshot.isSceneEnabled(Scene.QS_TILE)} " +
+                    "notification=${snapshot.isSceneEnabled(Scene.NOTIFICATION)} " +
+                    "folder=${snapshot.isSceneEnabled(Scene.FOLDER_ICON)}",
+            )
             postToMain {
                 try {
-                    GlassBinder.onConfigChanged(scene)
-                    if (scene == Scene.FOLDER_ICON) FolderBackdrop.onConfigChanged()
-                    if (scene == Scene.QS_TILE) QsNativeBackdrop.onConfigChanged()
+                    when (pkg) {
+                        HostTargets.PKG_SYSTEMUI -> {
+                            GlassBinder.onConfigChanged(Scene.QS_TILE)
+                            QsNativeBackdrop.onConfigChanged()
+                            NotificationGlassController.onConfigChanged()
+                        }
+                        HostTargets.PKG_LAUNCHER -> {
+                            GlassBinder.onConfigChanged(Scene.FOLDER_ICON)
+                            FolderBackdrop.onConfigChanged()
+                        }
+                    }
                 } catch (t: Throwable) {
                     Lg.w("[glass] apply config change failed", t)
                 }

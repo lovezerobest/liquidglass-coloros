@@ -81,6 +81,7 @@ class SettingsActivity : Activity() {
                 this,
                 onMasterChanged = { value -> updateSnapshot { copy(masterEnabled = value) } },
                 onQsChanged = { value -> updateSnapshot { copy(qsEnabled = value) } },
+                onNotificationChanged = { value -> updateSnapshot { copy(notificationEnabled = value) } },
                 onFolderChanged = { value -> updateSnapshot { copy(folderEnabled = value) } },
             ),
             MaterialPage(this) { material -> updateSnapshot { copy(material = material) } },

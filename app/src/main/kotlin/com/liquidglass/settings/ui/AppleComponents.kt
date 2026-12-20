@@ -41,7 +41,7 @@ fun pageLayout(context: Context, title: String, subtitle: String): PageLayout {
     return PageLayout(scroll, content)
 }
 
-enum class Glyph { DROP, HOME, TUNE, SETTINGS, GRID, FOLDER, SHIELD, INFO, CHEVRON, SYNC, BOOK, RESET }
+enum class Glyph { DROP, HOME, TUNE, SETTINGS, GRID, BELL, FOLDER, SHIELD, INFO, CHEVRON, SYNC, BOOK, RESET }
 
 class GlyphView(context: Context, private val glyph: Glyph) : View(context) {
     var glyphColor: Int = AppleColors.BLUE
@@ -97,6 +97,13 @@ class GlyphView(context: Context, private val glyph: Glyph) : View(context) {
                 for (y in arrayOf(4f, 13f)) for (x in arrayOf(4f, 13f)) {
                     rect.set(x, y, x + 7f, y + 7f); canvas.drawRoundRect(rect, 2f, 2f, paint)
                 }
+            }
+            Glyph.BELL -> {
+                path.moveTo(6f, 17f); path.quadTo(8f, 15.5f, 8f, 11f)
+                path.cubicTo(8f, 7f, 9.5f, 5f, 12f, 5f)
+                path.cubicTo(14.5f, 5f, 16f, 7f, 16f, 11f)
+                path.quadTo(16f, 15.5f, 18f, 17f); path.close()
+                path.moveTo(10f, 20f); path.quadTo(12f, 21.5f, 14f, 20f)
             }
             Glyph.FOLDER -> {
                 path.moveTo(3f, 7f); path.quadTo(3f, 5f, 5f, 5f); path.lineTo(9f, 5f); path.lineTo(11f, 8f)

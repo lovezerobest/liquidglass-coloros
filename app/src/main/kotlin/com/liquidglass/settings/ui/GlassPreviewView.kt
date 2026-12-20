@@ -18,7 +18,7 @@ import com.liquidglass.material.GlassRenderer
 import kotlin.math.ceil
 import kotlin.math.min
 
-enum class PreviewScene { CONTROL_CENTER, FOLDER }
+enum class PreviewScene { CONTROL_CENTER, NOTIFICATION, FOLDER }
 
 /** 使用实际材质渲染示例壁纸。 */
 class GlassPreviewView(context: Context) : View(context) {
@@ -56,6 +56,7 @@ class GlassPreviewView(context: Context) : View(context) {
         drawTime(canvas)
         when (scene) {
             PreviewScene.CONTROL_CENTER -> drawControlCenter(canvas)
+            PreviewScene.NOTIFICATION -> drawNotification(canvas)
             PreviewScene.FOLDER -> drawFolder(canvas)
         }
     }
@@ -136,6 +137,80 @@ class GlassPreviewView(context: Context) : View(context) {
         canvas.drawLine(rect.left + dp(54), lineY, rect.left + dp(54) + (rect.width() - dp(70)) * .68f, lineY, stroke)
         paint.color = Color.WHITE
         canvas.drawCircle(rect.left + dp(54) + (rect.width() - dp(70)) * .68f, lineY, dp(4), paint)
+    }
+
+    private fun drawNotification(canvas: Canvas) {
+        val left = dp(16)
+        val right = width - dp(16)
+        val top = dp(66)
+        val cardHeight = dp(96)
+        rect.set(left, top, right, top + cardHeight)
+        glass(canvas, rect, dp(material.cornerRadius))
+
+        val iconSize = dp(38)
+        val iconLeft = left + dp(14)
+        val iconTop = top + dp(16)
+        val iconRect = RectF(iconLeft, iconTop, iconLeft + iconSize, iconTop + iconSize)
+        paint.color = Color.rgb(64, 132, 246)
+        canvas.drawRoundRect(iconRect, dp(11), dp(11), paint)
+        stroke.color = withAlpha(Color.WHITE, .95f)
+        stroke.strokeWidth = dp(1.8f)
+        stroke.strokeCap = Paint.Cap.ROUND
+        canvas.drawCircle(iconRect.centerX(), iconRect.centerY(), iconSize * .18f, stroke)
+
+        val textLeft = iconRect.right + dp(12)
+        text(
+            canvas,
+            context.getString(R.string.preview_notification_title),
+            textLeft,
+            top + dp(32),
+            12f,
+            Color.WHITE,
+            bold = true,
+        )
+        text(
+            canvas,
+            context.getString(R.string.preview_notification_body),
+            textLeft,
+            top + dp(51),
+            9.5f,
+            withAlpha(Color.WHITE, .82f),
+        )
+        val lineY = top + dp(68)
+        stroke.color = withAlpha(Color.WHITE, .24f)
+        stroke.strokeWidth = dp(1f)
+        canvas.drawLine(left + dp(14), lineY, right - dp(14), lineY, stroke)
+        text(
+            canvas,
+            context.getString(R.string.preview_notification_secondary),
+            left + dp(14),
+            top + dp(86),
+            9f,
+            withAlpha(Color.WHITE, .78f),
+        )
+
+        val secondTop = top + cardHeight + dp(12)
+        val secondHeight = dp(48)
+        rect.set(left + dp(24), secondTop, right, secondTop + secondHeight)
+        glass(canvas, rect, dp(material.cornerRadius).coerceAtMost(dp(22)))
+        val smallIcon = dp(24)
+        val smallLeft = rect.left + dp(12)
+        val smallTop = rect.centerY() - smallIcon / 2f
+        paint.color = Color.rgb(76, 190, 122)
+        canvas.drawRoundRect(
+            RectF(smallLeft, smallTop, smallLeft + smallIcon, smallTop + smallIcon),
+            dp(7),
+            dp(7),
+            paint,
+        )
+        text(
+            canvas,
+            context.getString(R.string.preview_notification_compact),
+            smallLeft + smallIcon + dp(10),
+            rect.centerY() + dp(3),
+            9f,
+            withAlpha(Color.WHITE, .86f),
+        )
     }
 
     private fun drawFolder(canvas: Canvas) {

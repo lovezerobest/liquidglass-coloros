@@ -21,6 +21,7 @@ class MaterialPage(
     private val preview = GlassPreviewView(context)
     private val segmented = SegmentedControl(context, listOf(
         context.getString(R.string.preview_control_center),
+        context.getString(R.string.preview_notification),
         context.getString(R.string.preview_folder),
     ))
     private val presetButtons = mutableListOf<TextView>()
@@ -107,7 +108,11 @@ class MaterialPage(
         })
 
         segmented.setOnSelectionChanged { index ->
-            preview.scene = if (index == 0) PreviewScene.CONTROL_CENTER else PreviewScene.FOLDER
+            preview.scene = when (index) {
+                0 -> PreviewScene.CONTROL_CENTER
+                1 -> PreviewScene.NOTIFICATION
+                else -> PreviewScene.FOLDER
+            }
         }
         blur.setOnValueChanged { value -> update { copy(blurRadius = value.toFloat()) } }
         strength.setOnValueChanged { value -> update { copy(refractionStrength = value / 100f) } }

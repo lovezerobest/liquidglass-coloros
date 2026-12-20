@@ -16,6 +16,7 @@ data class Snapshot(
     val revision: Long = 0L,
     val masterEnabled: Boolean = false,
     val qsEnabled: Boolean = false,
+    val notificationEnabled: Boolean = false,
     val folderEnabled: Boolean = false,
     val material: MaterialConfig = MaterialConfig.DEFAULT,
     val raw: String? = null,
@@ -25,6 +26,7 @@ data class Snapshot(
     fun isSceneEnabled(scene: Scene): Boolean =
         masterEnabled && when (scene) {
             Scene.QS_TILE -> qsEnabled
+            Scene.NOTIFICATION -> notificationEnabled
             Scene.FOLDER_ICON -> folderEnabled
         }
 
@@ -38,11 +40,19 @@ data class Snapshot(
             if (json.isNullOrBlank()) return DEFAULT
             return try {
                 val o = JSONObject(json)
+                val qsEnabled = o.optBoolean("qsEnabled", false)
+                val notificationEnabled =
+                    if (o.has("notificationEnabled")) {
+                        o.optBoolean("notificationEnabled", qsEnabled)
+                    } else {
+                        qsEnabled
+                    }
                 Snapshot(
                     schemaVersion = o.optInt("schemaVersion", SCHEMA_VERSION),
                     revision = o.optLong("revision", 0L),
                     masterEnabled = o.optBoolean("masterEnabled", false),
-                    qsEnabled = o.optBoolean("qsEnabled", false),
+                    qsEnabled = qsEnabled,
+                    notificationEnabled = notificationEnabled,
                     folderEnabled = o.optBoolean("folderEnabled", false),
                     material = MaterialConfig.fromJson(o.optJSONObject("material")),
                     raw = json,
@@ -57,6 +67,7 @@ data class Snapshot(
 
 enum class Scene(val pkg: String) {
     QS_TILE("com.android.systemui"),
+    NOTIFICATION("com.android.systemui"),
     FOLDER_ICON("com.android.launcher"),
 }
 
@@ -128,7 +139,8 @@ object ConfigStore {
             lastLoggedRevision = next.revision
             Lg.i(
                 "config revision=${next.revision} schema=${next.schemaVersion} " +
-                    "master=${next.masterEnabled} qs=${next.qsEnabled} folder=${next.folderEnabled}"
+                    "master=${next.masterEnabled} qs=${next.qsEnabled} " +
+                    "notification=${next.notificationEnabled} folder=${next.folderEnabled}"
             )
         }
         // 无论修订是否变化都要通知一次：首次绑定后可能要按默认值绑定/解绑材质

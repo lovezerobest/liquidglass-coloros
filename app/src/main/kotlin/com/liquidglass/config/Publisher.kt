@@ -19,6 +19,7 @@ object Publisher {
         put("revision", snapshot.revision)
         put("masterEnabled", snapshot.masterEnabled)
         put("qsEnabled", snapshot.qsEnabled)
+        put("notificationEnabled", snapshot.notificationEnabled)
         put("folderEnabled", snapshot.folderEnabled)
         put("material", snapshot.material.toJson())
     }.toString()

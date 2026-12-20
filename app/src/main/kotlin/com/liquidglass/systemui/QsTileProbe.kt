@@ -60,6 +60,7 @@ object QsTileProbe {
         val base = Reflect.loadClass(HostTargets.Qs.CLASS_BASE_TILE, loader)
         val tileClasses = listOfNotNull(resizeable, highlight, base)
         QsNativeBackdrop.install(api, loader, loaders)
+        NotificationGlassController.install(api, loader, loaders)
 
         val fieldIconBg: Field? = sig.fields.firstOrNull { it.name == HostTargets.Qs.FIELD_ICON_BG_VIEW }
         // 避免同一实例被反复深挖：只记录前若干个不同的 view 实例
