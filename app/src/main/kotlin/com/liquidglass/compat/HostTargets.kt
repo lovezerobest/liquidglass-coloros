@@ -29,6 +29,29 @@ object HostTargets {
         const val VIEW_CLASS_HINT = "android.view.View"
     }
 
+    /** 场景二：通知栏普通通知卡片。 */
+    object Notification {
+        const val CLASS_BACKGROUND =
+            "com.android.systemui.statusbar.notification.row.NotificationBackgroundView"
+        const val CLASS_EXT =
+            "com.oplus.systemui.statusbar.notification.row.NotificationBackgroundViewExtImp"
+        const val CLASS_ROW =
+            "com.android.systemui.statusbar.notification.row.ExpandableNotificationRow"
+        const val METHOD_DRAW = "draw"
+        const val METHOD_GET_BG_VIEW = "getBgView"
+        const val METHOD_GET_ACTUAL_WIDTH = "getActualWidth"
+        const val METHOD_GET_ACTUAL_HEIGHT = "getActualHeight"
+        const val METHOD_IS_ALIGNED_TO_RIGHT = "isAlignedToRight"
+        const val METHOD_IS_HEADS_UP = "isHeadsUpView"
+
+        const val FIELD_ON_KEYGUARD = "mOnKeyguard"
+        const val FIELD_CORNER_RADII = "mCornerRadii"
+        const val FIELD_EXPAND_ANIMATION_RUNNING = "mExpandAnimationRunning"
+        const val FIELD_ROW_EX = "mRowEx"
+        const val FIELD_IS_SUMMARY = "mIsSummaryWithChildren"
+        const val FIELD_PARENT_ROW = "mNotificationParent"
+    }
+
     /** 场景二：桌面关闭态文件夹图标。 */
     object Folder {
         const val CLASS_FOLDER_ICON = "com.android.launcher3.folder.FolderIcon"

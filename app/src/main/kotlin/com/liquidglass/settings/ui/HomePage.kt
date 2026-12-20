@@ -12,6 +12,7 @@ class HomePage(
     context: Context,
     onMasterChanged: (Boolean) -> Unit,
     onQsChanged: (Boolean) -> Unit,
+    onNotificationChanged: (Boolean) -> Unit,
     onFolderChanged: (Boolean) -> Unit,
 ) : SettingsPage {
     private val page = pageLayout(
@@ -35,6 +36,12 @@ class HomePage(
         context.getString(R.string.scene_qs_title),
         context.getString(R.string.scene_qs_subtitle),
         Glyph.GRID,
+    )
+    private val notificationRow = SettingSwitchRow(
+        context,
+        context.getString(R.string.scene_notification_title),
+        context.getString(R.string.scene_notification_subtitle),
+        Glyph.BELL,
     )
     private val folderRow = SettingSwitchRow(
         context,
@@ -72,12 +79,15 @@ class HomePage(
         page.content.add(groupCard(context).apply {
             add(qsRow)
             add(divider(context, inset = 62))
+            add(notificationRow)
+            add(divider(context, inset = 62))
             add(folderRow)
         })
         page.content.add(footerText(context, context.getString(R.string.scene_footer)), top = context.dp(2))
 
         masterRow.setOnCheckedChangeListener(onMasterChanged)
         qsRow.setOnCheckedChangeListener(onQsChanged)
+        notificationRow.setOnCheckedChangeListener(onNotificationChanged)
         folderRow.setOnCheckedChangeListener(onFolderChanged)
     }
 
@@ -85,8 +95,10 @@ class HomePage(
         preview.material = state.snapshot.material
         masterRow.setChecked(state.snapshot.masterEnabled)
         qsRow.setChecked(state.snapshot.qsEnabled)
+        notificationRow.setChecked(state.snapshot.notificationEnabled)
         folderRow.setChecked(state.snapshot.folderEnabled)
         qsRow.isEnabled = state.snapshot.masterEnabled
+        notificationRow.isEnabled = state.snapshot.masterEnabled
         folderRow.isEnabled = state.snapshot.masterEnabled
 
         val (text, color) = when {

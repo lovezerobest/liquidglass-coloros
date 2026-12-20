@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">液态玻璃</string>
-    <string name="module_description">为 ColorOS 控制中心磁贴与桌面文件夹底板提供液态玻璃材质</string>
+    <string name="module_description">为 ColorOS 控制中心、通知栏与桌面文件夹底板提供液态玻璃材质</string>
 
     <string name="tab_home">概览</string>
     <string name="tab_material">效果</string>
@@ -14,13 +14,18 @@
     <string name="settings_subtitle">模块状态与偏好</string>
 
     <string name="live_preview">实时预览</string>
-    <string name="preview_hint">双场景材质预览</string>
+    <string name="preview_hint">三场景材质预览</string>
     <string name="preview_control_center">控制中心</string>
+    <string name="preview_notification">通知栏</string>
     <string name="preview_folder">桌面文件夹</string>
     <string name="preview_time">9:41</string>
     <string name="preview_date">5月20日  星期一</string>
     <string name="preview_brightness">亮度</string>
     <string name="preview_folder_name">应用文件夹</string>
+    <string name="preview_notification_title">系统通知</string>
+    <string name="preview_notification_body">液态玻璃效果已同步</string>
+    <string name="preview_notification_secondary">轻触查看详情</string>
+    <string name="preview_notification_compact">另一条通知</string>
 
     <string name="section_general">通用</string>
     <string name="section_scenes">应用位置</string>
@@ -35,6 +40,8 @@
     <string name="master_subtitle">统一控制所有已启用场景</string>
     <string name="scene_qs_title">控制中心磁贴</string>
     <string name="scene_qs_subtitle">快捷开关与功能底板</string>
+    <string name="scene_notification_title">通知栏通知</string>
+    <string name="scene_notification_subtitle">普通通知卡片的玻璃底板</string>
     <string name="scene_folder_title">桌面文件夹</string>
     <string name="scene_folder_subtitle">闭合文件夹图标的玻璃底板</string>
     <string name="scene_footer">关闭总开关后，各场景设置会被保留。已接入场景会恢复宿主原生绘制。</string>
