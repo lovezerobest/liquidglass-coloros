@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">液态玻璃</string>
+    <string name="module_description">为 ColorOS 控制中心磁贴与桌面文件夹底板提供液态玻璃材质</string>
+
+    <string name="tab_home">概览</string>
+    <string name="tab_material">效果</string>
+    <string name="tab_settings">设置</string>
+    <string name="home_title">液态玻璃</string>
+    <string name="home_subtitle">轻盈、通透，恰到好处。</string>
+    <string name="material_title">效果调节</string>
+    <string name="material_subtitle">找到刚刚好的通透感。</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_subtitle">模块状态与偏好</string>
+
+    <string name="live_preview">实时预览</string>
+    <string name="preview_hint">双场景材质预览</string>
+    <string name="preview_control_center">控制中心</string>
+    <string name="preview_folder">桌面文件夹</string>
+    <string name="preview_time">9:41</string>
+    <string name="preview_date">5月20日  星期一</string>
+    <string name="preview_brightness">亮度</string>
+    <string name="preview_folder_name">应用文件夹</string>
+
+    <string name="section_general">通用</string>
+    <string name="section_scenes">应用位置</string>
+    <string name="section_optics">光学</string>
+    <string name="section_appearance">观感</string>
+    <string name="section_module">模块状态</string>
+    <string name="section_compatibility">适配与能力</string>
+    <string name="section_maintenance">使用与维护</string>
+    <string name="section_about">关于</string>
+
+    <string name="master_title">启用液态玻璃</string>
+    <string name="master_subtitle">统一控制所有已启用场景</string>
+    <string name="scene_qs_title">控制中心磁贴</string>
+    <string name="scene_qs_subtitle">快捷开关与功能底板</string>
+    <string name="scene_folder_title">桌面文件夹</string>
+    <string name="scene_folder_subtitle">闭合文件夹图标的玻璃底板</string>
+    <string name="scene_footer">关闭总开关后，各场景设置会被保留。已接入场景会恢复宿主原生绘制。</string>
+
+    <string name="preset_clear">清透</string>
+    <string name="preset_classic">经典</string>
+    <string name="preset_soft">柔雾</string>
+    <string name="preset_custom">自定义</string>
+    <string name="param_blur">背景模糊</string>
+    <string name="param_refraction_strength">折射强度</string>
+    <string name="param_refraction_width">折射范围</string>
+    <string name="param_tint_opacity">色调浓度</string>
+    <string name="param_vibrancy">色彩鲜艳度</string>
+    <string name="param_highlight">边缘高光</string>
+    <string name="param_corner">界面圆角</string>
+    <string name="param_dispersion">色散</string>
+    <string name="param_dispersion_desc">棱边分离出彩色光晕</string>
+    <string name="param_depth">深度感</string>
+    <string name="param_depth_desc">采样朝圆心微微内收</string>
+    <string name="unit_px">%1$d px</string>
+    <string name="unit_dp">%1$d dp</string>
+    <string name="unit_percent">%1$d%%</string>
+    <string name="unit_multiplier">%1$.2f×</string>
+
+    <string name="service_title">框架服务</string>
+    <string name="service_connected">已连接</string>
+    <string name="service_disconnected">未连接</string>
+    <string name="service_connected_detail">配置会自动同步到模块</string>
+    <string name="service_disconnected_detail">可离线调整，连接后自动同步</string>
+    <string name="sync_title">配置同步</string>
+    <string name="sync_pending">等待连接</string>
+    <string name="sync_publishing">正在同步</string>
+    <string name="sync_done">已同步</string>
+    <string name="sync_failed">同步失败，请重新同步</string>
+    <string name="sync_local">已保存在本机</string>
+    <string name="module_version">模块版本</string>
+    <string name="module_stage">当前能力</string>
+    <string name="module_stage_value">实验性材质接入</string>
+    <string name="system_ui">系统界面</string>
+    <string name="launcher">系统桌面</string>
+    <string name="scope_enabled">作用域内</string>
+    <string name="target_coloros">ColorOS 17</string>
+    <string name="resync">重新同步</string>
+    <string name="resync_subtitle">将本机配置发布到模块</string>
+    <string name="guide">使用指南</string>
+    <string name="guide_subtitle">启用模块与选择作用域</string>
+    <string name="diagnostics">诊断信息</string>
+    <string name="diagnostics_subtitle">框架、版本与配置快照</string>
+    <string name="restore_defaults">恢复默认设置</string>
+    <string name="restore_subtitle">关闭所有场景并重置材质</string>
+    <string name="about_name">LiquidGlass</string>
+    <string name="about_description">为 ColorOS 设计的系统级液态玻璃模块。</string>
+    <string name="copyright">简洁、克制，也为后续场景而设计。</string>
+
+    <string name="settings_publish_ok">配置已同步</string>
+    <string name="settings_publish_failed">同步失败，请检查模块状态</string>
+    <string name="settings_service_absent">模块尚未连接。请先完成启用步骤。</string>
+    <string name="guide_body">1. 在 LSPosed 中启用 LiquidGlass。\n\n2. 作用域仅勾选「系统界面」和「系统桌面」。\n\n3. 重启这两个应用后回到此页面，框架服务应显示「已连接」。\n\n4. 先确认设备与宿主版本，再按需开启总开关和单个场景。\n\n未适配的场景只提供预览，不能保证改变系统外观。</string>
+    <string name="restore_message">确定关闭所有场景并恢复清透预设吗？此操作会同步到模块。</string>
+    <string name="cancel">取消</string>
+    <string name="confirm_restore">恢复默认</string>
+    <string name="close">完成</string>
+    <string name="copy_config">复制配置</string>
+    <string name="copied">配置已复制</string>
+    <string name="saved_offline">已保存，连接模块后自动同步</string>
+    <string name="framework_value">%1$s · API %2$d</string>
+    <string name="version_value">%1$s (%2$d)</string>
+</resources>

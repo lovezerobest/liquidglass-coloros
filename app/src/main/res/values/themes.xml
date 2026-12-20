@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LiquidGlass" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorBackground">#FFF2F2F7</item>
+        <item name="android:windowBackground">@color/apple_background</item>
+        <item name="android:colorAccent">#FF007AFF</item>
+        <item name="android:textColorPrimary">#FF1C1C1E</item>
+        <item name="android:textColorSecondary">#FF6E6E73</item>
+        <item name="android:statusBarColor">#FFF2F2F7</item>
+        <item name="android:navigationBarColor">#FFFFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

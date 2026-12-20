@@ -1,0 +1,58 @@
+name: 兼容性报告
+description: 报告其他 ColorOS、SystemUI 或 Launcher 版本的适配结果
+title: "[Compat] "
+labels: []
+body:
+  - type: input
+    id: device
+    attributes:
+      label: 设备型号
+    validations:
+      required: true
+
+  - type: input
+    id: rom
+    attributes:
+      label: ColorOS 与 Android 版本
+    validations:
+      required: true
+
+  - type: input
+    id: hosts
+    attributes:
+      label: SystemUI 与 Launcher 版本
+    validations:
+      required: true
+
+  - type: dropdown
+    id: result
+    attributes:
+      label: 结果
+      options:
+        - 原生回退，无崩溃
+        - 部分场景可用
+        - 设置页或配置同步异常
+        - 宿主崩溃或系统界面重启
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 现象与复现步骤
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 已脱敏 LiquidGlass 日志
+      render: text
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我已删除设备标识、账号、通知内容和其他个人信息
+          required: true

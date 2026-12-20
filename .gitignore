@@ -1,0 +1,37 @@
+# --- 构建产物 ---
+.gradle/
+build/
+app/build/
+/app-m*-debug.apk
+*.apk
+*.aab
+*.apk.sha256
+
+# --- 本地配置 ---
+local.properties
+.idea/
+*.iml
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# --- 临时文件与证据 ---
+.tmp/
+_rev-scratch/
+.acl-report/
+.acl-recovery/
+captures/
+.externalNativeBuild/
+.cxx/
+nohup.out
+null
+$null
+
+# --- 系统 ---
+.DS_Store
+Thumbs.db
